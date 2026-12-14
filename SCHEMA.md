@@ -11,7 +11,6 @@ The app shows any JSON file in this format. [template.json](template.json) is a 
 | `phases` | no | `[{name, weeks:[first,last]}]`, 1-based inclusive |
 | `kinds` | no | `{kind: "Label"}`, shown under an item's title |
 | `restText` | no | text for days with no items, keyed `"0"`-`"6"` plus `"default"` (default `Rest`) |
-| `guide` | no | `{sections:[{title, blocks}]}`; adds a Guide tab |
 
 ## meta
 `id` (required; letters, digits, `-`, `_`; progress is saved under it), `title` (required),
@@ -33,10 +32,6 @@ The app shows any JSON file in this format. [template.json](template.json) is a 
 | `estimated` | no | `true` shows the distance as approximate (`~`) |
 | `checklist` | no | strings shown when the item is opened |
 | `highlight` | no | key session shown on the Plan tab (default: longest distance) |
-
-## guide blocks
-Text supports `**bold**`. `{type:"text", text}`, `{type:"list", items:[...]}`,
-`{type:"table", columns:[...], rows:[[...]]}`.
 
 ## Progress
 Stored in the browser, not in the plan: `tp-plan` (the plan), `tp-log-<meta.id>`

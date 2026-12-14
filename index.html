@@ -68,10 +68,6 @@ main{padding:18px 0 60px}
 .br .p{position:absolute;inset:-3px auto -3px 0;border-right:2px solid var(--mute)}
 .br.cur .l{font-weight:700}.br .n{text-align:right;color:var(--mute)}
 .legend{color:var(--mute);font-size:13px;margin:0 0 8px}
-table{border-collapse:collapse;width:100%;font-size:15px;margin-bottom:12px}
-th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}th{font-size:13px;color:var(--mute);font-weight:600}
-.scroll{overflow-x:auto}
-.guide h2{font-size:18px;margin:22px 0 8px}.guide li{margin-bottom:2px}
 .onb h2,.tools h2{font-size:22px;margin-bottom:6px}.onb p,.tools p{color:var(--mute);margin:0 0 12px}
 .onb details,.tools details{margin:10px 0}.onb summary,.tools summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
 .err{color:#c0392b;font-size:14px;margin:6px 0}
@@ -82,20 +78,19 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertic
 <body>
 <header><div class="wrap">
  <h1 id="ptitle">Run plan</h1><p class="sub" id="psub"></p><div class="bar"><i id="meter" style="width:0"></i></div>
- <nav id="nav"><a href="#week">Week</a><a href="#plan">Plan</a><a href="#progress">Progress</a><a href="#guide" id="gnav">Guide</a><a href="#data">Data</a></nav>
+ <nav id="nav"><a href="#week">Week</a><a href="#plan">Plan</a><a href="#progress">Progress</a><a href="#data">Data</a></nav>
 </div></header>
 <main class="wrap"><div id="view"></div><div class="status" id="status"></div></main>
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const pd=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null};
 const key=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
 const fmt=x=>MN[x.getMonth()]+' '+x.getDate(),r1=n=>Math.round(n*10)/10,sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const check='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-const TEMPLATE={"schema":"training-plan/1","meta":{"id":"my-plan","title":"My training plan","subtitle":"Goal or event","startDate":"__START__","eventDate":"__EVENT__","eventName":"event","unit":"mi"},"phases":[{"name":"Base","weeks":[1,2]}],"kinds":{"easy":"Easy","work":"Workout","long":"Long run","race":"Race","str":"Strength"},"weeks":[{"note":"Optional note for the week.","items":[{"id":"w1-mon","day":0,"kind":"easy","title":"3 mi easy","distance":3},{"id":"w1-tue","day":1,"kind":"str","title":"Strength","checklist":["Split squat: 3 x 8 each leg","Glute bridge: 3 x 10"]},{"id":"w1-thu","day":3,"kind":"work","title":"4 mi with strides","detail":"6 x 20 sec strides","distance":4},{"id":"w1-sat","day":5,"kind":"long","title":"5 mi long run","distance":5,"highlight":true}]},{"items":[{"id":"w2-mon","day":0,"kind":"easy","title":"3 mi easy","distance":3},{"id":"w2-thu","day":3,"kind":"easy","title":"4 mi easy","distance":4},{"id":"w2-sun","day":6,"kind":"race","title":"Race day","distance":6.2,"highlight":true}]}],"guide":{"sections":[{"title":"Notes","blocks":[{"type":"list","items":["Item ids must be unique and never change once you log progress.","day is 0 to 6, counted from the week's first day."]}]}]}};
+const TEMPLATE={"schema":"training-plan/1","meta":{"id":"my-plan","title":"My training plan","subtitle":"Goal or event","startDate":"__START__","eventDate":"__EVENT__","eventName":"event","unit":"mi"},"phases":[{"name":"Base","weeks":[1,2]}],"kinds":{"easy":"Easy","work":"Workout","long":"Long run","race":"Race","str":"Strength"},"weeks":[{"note":"Optional note for the week.","items":[{"id":"w1-mon","day":0,"kind":"easy","title":"3 mi easy","distance":3},{"id":"w1-tue","day":1,"kind":"str","title":"Strength","checklist":["Split squat: 3 x 8 each leg","Glute bridge: 3 x 10"]},{"id":"w1-thu","day":3,"kind":"work","title":"4 mi with strides","detail":"6 x 20 sec strides","distance":4},{"id":"w1-sat","day":5,"kind":"long","title":"5 mi long run","distance":5,"highlight":true}]},{"items":[{"id":"w2-mon","day":0,"kind":"easy","title":"3 mi easy","distance":3},{"id":"w2-thu","day":3,"kind":"easy","title":"4 mi easy","distance":4},{"id":"w2-sun","day":6,"kind":"race","title":"Race day","distance":6.2,"highlight":true}]}]};
 
 function validate(p){
  if(!p||typeof p!=='object')return 'The plan must be a JSON object.';
@@ -179,13 +174,6 @@ function progView(){
  if(tot){h+=`<p class="legend">Bar: done. Tick: planned.</p>`+WK.map(wk=>{const d=r1(sum(wk.items,doneMi));return `<div class="br${wk.n==cw?' cur':''}"><span class="l">Wk ${wk.n}</span><span class="t"><i style="width:${Math.min(100,d/max*100)}%"></i><span class="p" style="width:${wk.plan/max*100}%"></span></span><span class="n">${d} / ${wk.plan}</span></div>`}).join('')}
  return h;
 }
-function block(b){
- if(b.type=='text')return `<p>${inl(b.text)}</p>`;
- if(b.type=='list')return '<ul>'+(b.items||[]).map(x=>`<li>${inl(x)}</li>`).join('')+'</ul>';
- if(b.type=='table')return `<div class="scroll"><table><thead><tr>${(b.columns||[]).map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${(b.rows||[]).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
- return '';
-}
-const guideView=()=>'<div class="guide">'+((PLAN.guide&&PLAN.guide.sections)||[]).map(s=>`<h2>${esc(s.title)}</h2>${(s.blocks||[]).map(block).join('')}`).join('')+'</div>';
 function loadHTML(){
  return `<details${PLAN?'':' open'}><summary>Paste JSON</summary><textarea id="plantext" spellcheck="false" aria-label="Plan JSON"></textarea><div class="btns"><button class="btn pri" data-a="loadplan">Load</button></div></details>`;
 }
@@ -202,12 +190,12 @@ function onboardView(){
 function render(){
  if(!PLAN){$('#nav').style.display='none';header();$('#view').innerHTML=onboardView();return}
  if(document.activeElement&&document.activeElement.matches('main input,main textarea')){dirty=true;header();return}
- dirty=false;header();$('#nav').style.display='';$('#gnav').style.display=PLAN.guide?'':'none';
- const r=route=='guide'&&!PLAN.guide?'week':route;
- $('#view').innerHTML=r=='plan'?planView():r=='progress'?progView():r=='guide'?guideView():r=='data'?dataView():weekView();
+ dirty=false;header();$('#nav').style.display='';
+ const r=route;
+ $('#view').innerHTML=r=='plan'?planView():r=='progress'?progView():r=='data'?dataView():weekView();
  document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')=='#'+r));
 }
-const go=()=>{const h=location.hash.slice(1);route=['plan','progress','guide','data'].includes(h)?h:'week';render()};
+const go=()=>{const h=location.hash.slice(1);route=['plan','progress','data'].includes(h)?h:'week';render()};
 const scrollToday=()=>{const el=document.getElementById('d-'+key(today()));if(el&&route=='week'&&PLAN)el.scrollIntoView({block:'center'})};
 function download(name,text){const u=URL.createObjectURL(new Blob([text],{type:'application/json'})),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 function templateText(){const mon=new Date(),dow=(mon.getDay()+6)%7;mon.setDate(mon.getDate()+(dow?7-dow:0));const ev=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+13);return JSON.stringify(TEMPLATE,null,1).replace('__START__',key(mon)).replace('__EVENT__',key(ev))}
