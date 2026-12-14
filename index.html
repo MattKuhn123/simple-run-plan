@@ -4,150 +4,103 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Run plan</title>
-<meta name="theme-color" content="#2a1233"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Run plan"><link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>.onb{max-width:640px}.onb h2{font-size:clamp(26px,5vw,36px);margin-bottom:8px}.onb .btns{flex-wrap:wrap;margin:10px 0}.onb textarea{width:100%;min-height:150px;font:13px ui-monospace,monospace;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg)}
-
-:root{color-scheme:light dark;
---bg:light-dark(#fff,#140a18);--ink:light-dark(#1d1320,#f5eaf2);--mute:light-dark(#6b5a6e,#b9a6b8);
---band:light-dark(#2a1233,#2a1233);--bandink:#fbe9f1;--pink:light-dark(#e8336e,#ff6b98);--pinkbg:light-dark(#ffe1eb,#3a1730);
---line:light-dark(#eadfe6,#33223a);--card:light-dark(#fff,#1c1021);--soft:light-dark(#f8f1f5,#1f1224);--ok:light-dark(#1d7a4f,#5fd39a)}
+<meta name="theme-color" content="#161616">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Run plan">
+<link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--ink:light-dark(#171717,#ececec);--mute:light-dark(#707070,#9a9a9a);--line:light-dark(#e6e6e6,#2e2e2e);--soft:light-dark(#f4f4f4,#1e1e1e);--acc:light-dark(#171717,#ececec);--onacc:light-dark(#fff,#141414)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;margin:0}
-button,input,textarea,select{font:inherit;color:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{margin:0;line-height:1.1;font-weight:700}
+button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
-.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
-header{background:var(--band);color:var(--bandink);padding:22px 0 0}
-header h1{font-size:clamp(32px,7vw,48px);font-weight:800}
-.sub{opacity:.8;margin:6px 0 16px}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding-bottom:18px}
-.kpi b{display:block;font:800 clamp(24px,5vw,34px)/1.05 Archivo,sans-serif;color:#ff8fb1}
-.kpi span{font-size:13px;opacity:.8}
-@media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.meter{height:8px;background:rgba(255,255,255,.15);border-radius:4px;overflow:hidden;margin-bottom:0}
-.meter i{display:block;height:100%;background:#ff8fb1}
-nav{display:flex;gap:4px;overflow-x:auto;padding-top:14px}
-nav a{flex:none;color:var(--bandink);text-decoration:none;padding:12px 16px;border-radius:10px 10px 0 0;font-weight:600;opacity:.8}
-nav a[aria-current]{background:var(--bg);color:var(--ink);opacity:1}
-main{padding:20px 0 60px}
-.whead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;margin-bottom:12px}
-.whead h2{font-size:clamp(26px,5vw,36px)}
-.ph{color:var(--pink);font-weight:600;font-size:14px}
-.btns{display:flex;gap:6px}
-.btn{min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-weight:600}
-.btn.pri{background:var(--pink);border-color:var(--pink);color:#fff}
-.note{background:var(--soft);border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:15px}
-.wbar{margin:0 0 18px}
-.wbar .lbl{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-bottom:6px}
-.wbar .lbl b{color:var(--ink)}
-.track{height:12px;background:var(--pinkbg);border-radius:6px;overflow:hidden}
-.track i{display:block;height:100%;background:var(--pink);border-radius:6px}
-.day{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px}
-.day.today{background:var(--pinkbg);margin:0 -16px;padding:14px 16px;border-radius:14px;border-top-color:transparent}
-.dlab b{display:block;font:800 20px/1.1 Archivo,sans-serif}
-.dlab span{font-size:13px;color:var(--mute)}
-.chip{display:inline-block;background:var(--pink);color:#fff;font-size:12px;font-weight:600;border-radius:20px;padding:1px 8px;margin-top:4px}
-.rest{color:var(--mute);font-size:15px;padding-top:10px}
-.item{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
-.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 8px 8px 8px}
-.ck{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:transparent;display:grid;place-items:center;padding:0}
-.ck svg{width:22px;height:22px;opacity:0}
-.done .ck{background:var(--pink);border-color:var(--pink);color:#fff}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header{padding:20px 0 0}
+h1{font-size:28px}
+.sub{color:var(--mute);margin:4px 0 12px;font-size:15px}
+.bar{height:4px;background:var(--soft);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc)}
+nav{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-top:8px}
+nav a{padding:12px 12px;color:var(--mute);text-decoration:none;font-size:15px;border-bottom:2px solid transparent;margin-bottom:-1px}
+nav a[aria-current]{color:var(--ink);border-color:var(--acc);font-weight:600}
+main{padding:18px 0 60px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.head h2{font-size:22px}.head small{display:block;color:var(--mute);font-size:14px;font-weight:400;margin-top:2px}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.btn{min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--line);background:none;border-radius:8px;display:inline-flex;align-items:center;justify-content:center}
+.btn.pri{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.btn:disabled{opacity:.35}
+.note{color:var(--mute);margin:0 0 12px;font-size:15px}
+.day{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.day.today{background:var(--soft);margin:0 -16px;padding:10px 16px;border-radius:8px;border-color:transparent}
+.dl b{display:block}.dl span{color:var(--mute);font-size:13px}
+.rest{color:var(--mute);padding-top:2px}
+.item{margin-bottom:4px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:center}
+.ck{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;padding:0}
+.ck span{width:24px;height:24px;border:2px solid var(--mute);border-radius:6px;display:grid;place-items:center}
+.ck svg{width:16px;height:16px;opacity:0}
+.done .ck span{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
 .done .ck svg{opacity:1}
-.done .tt{text-decoration:line-through;text-decoration-color:var(--pink);opacity:.75}
+.done .tt{color:var(--mute);text-decoration:line-through}
 .tt{font-weight:600;line-height:1.3}
-.dt{font-size:14px;color:var(--mute);line-height:1.35}
-.tag{font-size:12px;font-weight:600;border-radius:6px;padding:1px 6px;margin-right:6px;background:var(--soft);color:var(--mute)}
-.tag.accent{background:var(--pinkbg);color:var(--pink)}
-.tag.strong{background:var(--pink);color:#fff}
-.mi{font:600 15px Archivo,sans-serif;text-align:right;white-space:nowrap}
-.mi small{display:block;font:500 12px "Instrument Sans",sans-serif;color:var(--mute)}
-.more{border:0;background:none;color:var(--pink);font-size:14px;font-weight:600;min-height:44px;padding:0 4px}
-.log{padding:4px 12px 14px 62px;display:grid;gap:10px}
+.dt{font-size:14px;color:var(--mute)}
+.mi{font-size:14px;color:var(--mute);white-space:nowrap}
+.more{border:0;background:none;color:var(--mute);font-size:13px;min-height:32px;padding:0;text-decoration:underline}
+.log{padding:2px 0 10px 52px;display:grid;gap:8px}
 .log label{font-size:13px;color:var(--mute);display:grid;gap:4px}
-.log input,.log textarea,.guide select,.guide input{font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);width:100%}
-.log input{max-width:140px}
-.log textarea{min-height:70px;resize:vertical}
+.log input,.log textarea,.onb textarea,.tools textarea{font-size:16px;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg);width:100%}
+.log input{max-width:130px}
+.log textarea{min-height:64px;resize:vertical}
 .log ul{margin:0;padding-left:18px;font-size:14px}
-.saved{font-size:13px;color:var(--mute)}
-@media(max-width:480px){.day{grid-template-columns:minmax(0,1fr)}.day .dlab{display:flex;gap:8px;align-items:baseline}.log{padding-left:12px}}
-.phase{margin:26px 0 8px;font-size:22px}
-.prow{display:grid;grid-template-columns:44px minmax(0,1fr) 110px;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:6px}
-.prow.cur{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink)}
-.prow .wn{font:800 22px Archivo,sans-serif;color:var(--pink)}
+.prow{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 0;min-height:44px}
+.prow.cur{background:var(--soft);margin:0 -16px;width:calc(100% + 32px);padding:10px 16px;border-radius:8px;border-color:transparent}
+.prow .wn{font-weight:700;color:var(--mute)}
 .prow .pm{font-size:13px;color:var(--mute);text-align:right}
-.prow .track{height:8px;margin-top:6px}
-.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:24px}
-.big div{background:var(--soft);border-radius:14px;padding:14px}
-.big b{display:block;font:800 34px/1.05 Archivo,sans-serif}
-.big b.p{color:var(--pink)}
-.big span{font-size:14px;color:var(--mute)}
-.bars{display:grid;gap:6px;margin-bottom:28px}
-.br{display:grid;grid-template-columns:70px minmax(0,1fr) 86px;gap:10px;align-items:center;font-size:14px}
-.br .bt{position:relative;height:16px}
-.br .bt .pl{position:absolute;inset:0 auto 0 0;background:var(--pinkbg);border-radius:4px}
-.br .bt .dn{position:absolute;inset:0 auto 0 0;background:var(--pink);border-radius:4px}
-.br.cur .bl{font-weight:700;color:var(--pink)}
-.br .bn{text-align:right;color:var(--mute);white-space:nowrap}
-.legend{font-size:14px;color:var(--mute);margin:-4px 0 10px}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin:0 4px 0 10px}
-.guide h3{font-size:22px;margin:28px 0 10px}
-.guide p,.guide li{max-width:70ch}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
-th{font-size:13px;color:var(--mute);font-weight:600}
-tr.hi td{background:var(--pinkbg);font-weight:600}
+.ph{margin:20px 0 4px;color:var(--mute);font-size:13px;font-weight:600}
+.big{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:22px}
+.big b{display:block;font-size:34px;line-height:1.1}.big span{color:var(--mute);font-size:14px}
+.br{display:grid;grid-template-columns:44px minmax(0,1fr) 76px;gap:10px;align-items:center;font-size:14px;margin-bottom:4px}
+.br .t{position:relative;height:10px;background:var(--soft);border-radius:3px}
+.br .t i{position:absolute;inset:0 auto 0 0;background:var(--acc);border-radius:3px}
+.br .p{position:absolute;inset:-3px auto -3px 0;border-right:2px solid var(--mute)}
+.br.cur .l{font-weight:700}.br .n{text-align:right;color:var(--mute)}
+.legend{color:var(--mute);font-size:13px;margin:0 0 8px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-bottom:12px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}th{font-size:13px;color:var(--mute);font-weight:600}
 .scroll{overflow-x:auto}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-.fieldrow{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:12px}
-.fieldrow label{display:grid;gap:4px;font-size:13px;color:var(--mute);width:180px}
-.status{font-size:13px;color:var(--mute);text-align:right;padding-top:8px}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
-@media(prefers-reduced-motion:no-preference){.track i,.meter i{transition:width .3s}}
-.tools{margin-top:30px;border-top:1px solid var(--line);padding-top:6px}.tools summary{min-height:44px;display:flex;align-items:center;font:800 22px Archivo,sans-serif;cursor:pointer}.tools textarea{width:100%;min-height:150px;font:13px ui-monospace,monospace;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg)}.tools .btns{flex-wrap:wrap;margin:10px 0}.err{color:#d6275a;font-size:14px;margin:6px 0}
+.guide h2{font-size:18px;margin:22px 0 8px}.guide li{margin-bottom:2px}
+.onb h2,.tools h2{font-size:22px;margin-bottom:6px}.onb p,.tools p{color:var(--mute);margin:0 0 12px}
+.onb details,.tools details{margin:10px 0}.onb summary,.tools summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+.err{color:#c0392b;font-size:14px;margin:6px 0}
+.status{font-size:12px;color:var(--mute);padding-top:20px}
+@media(max-width:480px){.day{grid-template-columns:minmax(0,1fr);gap:2px}.dl{display:flex;gap:8px;align-items:baseline}.log{padding-left:8px}}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header>
- <div class="wrap">
-  <h1 id="ptitle">Run plan</h1>
-  <p class="sub" id="psub"></p>
-  <div class="kpis" id="kpis"></div>
-  <div class="meter"><i id="meter" style="width:0"></i></div>
-  <nav id="nav">
-   <a href="#week">This week</a><a href="#plan">Full plan</a><a href="#progress">Progress</a><a href="#guide">Guide</a>
-  </nav>
- </div>
-</header>
-<main class="wrap">
- <div id="view"></div>
- <div class="status" id="status">Loading your log…</div>
-</main>
+<header><div class="wrap">
+ <h1 id="ptitle">Run plan</h1><p class="sub" id="psub"></p><div class="bar"><i id="meter" style="width:0"></i></div>
+ <nav id="nav"><a href="#week">Week</a><a href="#plan">Plan</a><a href="#progress">Progress</a><a href="#guide" id="gnav">Guide</a><a href="#data">Data</a></nav>
+</div></header>
+<main class="wrap"><div id="view"></div><div class="status" id="status"></div></main>
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
-const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const pd=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null};
 const key=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
-const fmt=x=>MN[x.getMonth()]+' '+x.getDate();
-const r1=n=>Math.round(n*10)/10;
-const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
-const check='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-const DEFAULT_ID='';
+const fmt=x=>MN[x.getMonth()]+' '+x.getDate(),r1=n=>Math.round(n*10)/10,sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+const check='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const TEMPLATE={"schema":"training-plan/1","meta":{"id":"my-plan","title":"My training plan","subtitle":"Goal or event","startDate":"__START__","eventDate":"__EVENT__","eventName":"event","unit":"mi"},"phases":[{"name":"Base","weeks":[1,2]}],"kinds":{"easy":"Easy","work":"Workout","long":"Long run","race":"Race","str":"Strength"},"weeks":[{"note":"Optional note for the week.","items":[{"id":"w1-mon","day":0,"kind":"easy","title":"3 mi easy","distance":3},{"id":"w1-tue","day":1,"kind":"str","title":"Strength","checklist":["Split squat: 3 x 8 each leg","Glute bridge: 3 x 10"]},{"id":"w1-thu","day":3,"kind":"work","title":"4 mi with strides","detail":"6 x 20 sec strides","distance":4},{"id":"w1-sat","day":5,"kind":"long","title":"5 mi long run","distance":5,"highlight":true}]},{"items":[{"id":"w2-mon","day":0,"kind":"easy","title":"3 mi easy","distance":3},{"id":"w2-thu","day":3,"kind":"easy","title":"4 mi easy","distance":4},{"id":"w2-sun","day":6,"kind":"race","title":"Race day","distance":6.2,"highlight":true}]}],"guide":{"sections":[{"title":"Notes","blocks":[{"type":"list","items":["Item ids must be unique and never change once you log progress.","day is 0 to 6, counted from the week's first day."]}]}]}};
 
-// ---------- plan: load, validate, index ----------
 function validate(p){
  if(!p||typeof p!=='object')return 'The plan must be a JSON object.';
  if(p.schema!=='training-plan/1')return 'Expected "schema": "training-plan/1".';
- const m=p.meta;if(!m||!/^[A-Za-z0-9_-]+$/.test(m.id||''))return 'meta.id is required: letters, digits, - and _ only.';
+ const m=p.meta;if(!m||!/^[A-Za-z0-9_-]+$/.test(m.id||''))return 'meta.id is required (letters, digits, - and _).';
  if(!m.title)return 'meta.title is required.';
  if(!pd(m.startDate))return 'meta.startDate must be YYYY-MM-DD.';
  if(m.eventDate&&!pd(m.eventDate))return 'meta.eventDate must be YYYY-MM-DD.';
@@ -156,249 +109,146 @@ function validate(p){
  for(const [i,w] of p.weeks.entries()){
   if(!Array.isArray(w.items))return 'Week '+(i+1)+' needs an items array.';
   for(const it of w.items){
-   if(!it.id||!/^[A-Za-z0-9_.:@+~-]+$/.test(it.id))return 'Week '+(i+1)+': every item needs an id (letters, digits, - _ . : only).';
+   if(!it.id||!/^[A-Za-z0-9_.:@+~-]+$/.test(it.id))return 'Week '+(i+1)+': every item needs an id.';
    if(seen.has(it.id))return 'Duplicate item id: '+it.id;seen.add(it.id);
    if(!it.title)return 'Item '+it.id+' needs a title.';
-   if(!Number.isInteger(it.day)||it.day<0||it.day>6)return 'Item '+it.id+': day must be 0 to 6 (offset from the week start).';
+   if(!Number.isInteger(it.day)||it.day<0||it.day>6)return 'Item '+it.id+': day must be 0 to 6.';
   }
  }
  return null;
 }
-let PLAN=null,M,START,WK,ITEMS,CATS,KINDS,legacy;
-function setPlan(p){
- PLAN=p;M=p.meta;START=pd(M.startDate);KINDS=p.kinds||{};legacy=M.id===DEFAULT_ID;
- const dt=(w,d)=>new Date(START.getFullYear(),START.getMonth(),START.getDate()+(w-1)*7+d);
- WK=p.weeks.map((w,i)=>{const n=i+1;const items=w.items.map(it=>({...it,w:n,date:dt(n,it.day),cat:it.category||'item',mi:+it.distance||0,hasDist:it.distance!=null}));
-  return {...w,n,items,plan:r1(sum(items,x=>x.mi))}});
- ITEMS=WK.flatMap(w=>w.items);
- CATS=p.categories&&p.categories.length?p.categories:[...new Set(ITEMS.map(i=>i.cat))].map(c=>({id:c,label:c}));
- document.title=M.title;$('#ptitle').textContent=M.title;$('#psub').textContent=M.subtitle||'';
-}
+let PLAN=null,M,START,WK,ITEMS,log={},cur=null,open=new Set(),dirty=false,route='week',toolsMsg='';
 const dtw=(w,d)=>new Date(START.getFullYear(),START.getMonth(),START.getDate()+(w-1)*7+d);
+function setPlan(p){
+ PLAN=p;M=p.meta;START=pd(M.startDate);
+ WK=p.weeks.map((w,i)=>{const n=i+1,items=w.items.map(it=>({...it,w:n,date:dtw(n,it.day),mi:+it.distance||0,hasDist:it.distance!=null}));return {...w,n,items,plan:r1(sum(items,x=>x.mi))}});
+ ITEMS=WK.flatMap(w=>w.items);document.title=M.title;
+}
 const phase=w=>(PLAN.phases||[]).find(p=>w>=p.weeks[0]&&w<=p.weeks[1]);
-const phName=w=>{const p=phase(w);return p?p.name:''};
-function loadStored(){try{const t=localStorage.getItem('tp-plan');if(t){const p=JSON.parse(t);if(!validate(p))return p}}catch(e){}return null}
 const unit=()=>M.unit||'mi';
-
-// ---------- progress state (separate from plan content) ----------
-let log={},set={},cur=null,open=new Set(),db=null,dirty=false,mode='local',route='week',unsubs=[];
-const LK=()=>legacy?'fp-log':'tp-log-'+M.id,SK=()=>legacy?'fp-set':'tp-set-'+M.id;
-const COLL=()=>legacy?'log':'log-'+M.id,SDOC=()=>legacy?'settings/main':'settings/'+M.id;
-function readLocal(){log={};set={};try{log=JSON.parse(localStorage.getItem(LK())||'{}');set=JSON.parse(localStorage.getItem(SK())||'{}')}catch(e){}}
-const cache=()=>{try{localStorage.setItem(LK(),JSON.stringify(log));localStorage.setItem(SK(),JSON.stringify(set))}catch(e){}};
+const LK=()=>'tp-log-'+M.id;
+function readLocal(){log={};try{log=JSON.parse(localStorage.getItem(LK())||'{}')}catch(e){}}
+const cache=()=>{try{localStorage.setItem(LK(),JSON.stringify(log))}catch(e){}};
 const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
 const curWeek=()=>Math.min(WK.length,Math.max(1,Math.floor((today()-dtw(1,0))/6048e5)+1));
-const doneMi=it=>{const l=log[it.id];if(!l)return 0;if(l.mi!==''&&l.mi!=null&&!isNaN(+l.mi))return +l.mi;return l.done&&it.hasDist?it.mi:0};
+const hasAct=l=>l&&l.mi!==''&&l.mi!=null&&!isNaN(+l.mi);
+const doneMi=it=>{const l=log[it.id];if(!l)return 0;return hasAct(l)?+l.mi:(l.done&&it.hasDist?it.mi:0)};
 const isDone=it=>!!(log[it.id]&&log[it.id].done);
+function save(id,v){log[id]=v;cache()}
 
-const busy={},again={},pending={};
-async function save(id,val){
- log[id]=val;cache();
- if(!db){status();return}
- if(busy[id]){again[id]=true;return}
- busy[id]=true;$('#status').textContent='Saving…';
- try{await db.doc(COLL()+'/'+id).set({...log[id],at:Date.now()})}catch(e){failed(e)}
- busy[id]=false;
- if(again[id]){again[id]=false;return save(id,log[id])}
- status();
+function header(){
+ if(!PLAN){$('#ptitle').textContent='Run plan';$('#psub').textContent='';$('#meter').style.width='0';return}
+ $('#ptitle').textContent=M.title;
+ const t=today(),parts=[],start=dtw(1,0);
+ if(t<start)parts.push('Starts '+fmt(start));else parts.push('Week '+curWeek()+' of '+WK.length);
+ if(M.eventDate){const d=Math.round((pd(M.eventDate)-t)/864e5);if(d>=0)parts.push(d+(d==1?' day':' days')+' to '+(M.eventName||'go'))}
+ $('#psub').textContent=parts.join(' · ');
+ $('#meter').style.width=(ITEMS.length?ITEMS.filter(isDone).length/ITEMS.length*100:0)+'%';
 }
-let setBusy=false,setAgain=false;
-async function saveSet(){
- cache();if(!db)return status();
- if(setBusy){setAgain=true;return}setBusy=true;
- try{await db.doc(SDOC()).set({...set})}catch(e){failed(e)}
- setBusy=false;if(setAgain){setAgain=false;saveSet()}else status();
-}
-function failed(e){mode='err';$('#status').textContent=e&&e.code=='quota_exceeded'?'Storage is full: changes are kept on this device only.':'Could not save to your account just now. Changes are kept on this device; try again shortly.'}
-function status(){
- const s=$('#status');
- s.textContent=mode=='db'?'Saved to your account: syncs across your devices.':mode=='wait'?'Can’t reach your saved log yet; showing this device’s copy.':mode=='err'?s.textContent:'Saved on this device only.';
-}
-
-// ---------- views ----------
-function kpis(){
- const t=today(),start=dtw(1,0),w=curWeek(),N=WK.length;
- const done=ITEMS.filter(isDone).length,pct=ITEMS.length?Math.round(done/ITEMS.length*100):0,mi=r1(sum(ITEMS,doneMi));
- const k=[];
- if(M.eventDate){const days=Math.round((pd(M.eventDate)-t)/864e5);k.push([Math.max(0,days),(days==1?'day to ':'days to ')+(M.eventName||'the event')])}
- if(t<start){const dd=Math.round((start-t)/864e5);k.push([dd==1?'Tomorrow':fmt(start),'plan starts'])}
- else{const p=phase(w);k.push(['Week '+w,'of '+N+(p&&p.short?' · '+p.short:'')])}
- k.push([pct+'%','of the plan done']);k.push([mi,unit()+' logged']);
- $('#kpis').innerHTML=k.slice(0,4).map(([b,s])=>`<div class="kpi"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
- $('#meter').style.width=pct+'%';
-}
-const kind=k=>KINDS[k]||{label:k?String(k)[0].toUpperCase()+String(k).slice(1):''};
 function itemHTML(it){
- const l=log[it.id]||{},o=open.has(it.id),kd=kind(it.kind),U=unit();
- const hasAct=l.mi!==''&&l.mi!=null&&!isNaN(+l.mi);
- const miTxt=it.hasDist?`<div class="mi">${hasAct?esc(r1(+l.mi))+' '+U+'<small>planned '+esc(it.mi)+'</small>':(it.estimated?'~'+esc(it.mi)+' '+U+(it.minutes?'<small>'+esc(it.minutes)+' min</small>':''):esc(it.mi)+' '+U)}</div>`:'<div></div>';
- return `<div class="item${l.done?' done':''}" data-id="${esc(it.id)}">
- <div class="row"><button class="ck" data-a="ck" aria-pressed="${!!l.done}" aria-label="Mark ${esc(it.title)} done">${check}</button>
- <div><div class="tt">${kd.label?`<span class="tag${kd.strong?' strong':kd.accent?' accent':''}">${esc(kd.label)}</span>`:''}${esc(it.title)}</div>${it.detail?`<div class="dt">${esc(it.detail)}</div>`:''}
- <button class="more" data-a="tog" aria-expanded="${o}">${o?'Close':'Log'+(it.hasDist?' '+U:'')+' & notes'}${o||!l.note?'':' · note'}</button></div>${miTxt}</div>
- ${o?`<div class="log">${it.hasDist?`<label>Actual ${esc(U)}<input type="number" inputmode="decimal" step="0.1" min="0" id="mi-${esc(it.id)}" data-a="mi" value="${esc(l.mi??'')}" placeholder="${esc(it.mi)}"></label>`:''}
- ${Array.isArray(it.checklist)?`<ul>${it.checklist.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
- <label>Notes<textarea id="nt-${esc(it.id)}" data-a="nt">${esc(l.note||'')}</textarea></label></div>`:''}
- </div>`;
+ const l=log[it.id]||{},o=open.has(it.id),U=unit(),kk=(PLAN.kinds||{})[it.kind],kl=kk&&typeof kk=='object'?kk.label:kk;
+ const mi=it.hasDist?`<div class="mi">${hasAct(l)?esc(r1(+l.mi))+' / '+esc(it.mi):(it.estimated?'~':'')+esc(it.mi)} ${esc(U)}</div>`:'<div></div>';
+ return `<div class="item${l.done?' done':''}" data-id="${esc(it.id)}"><div class="row"><button class="ck" data-a="ck" aria-pressed="${!!l.done}" aria-label="Done: ${esc(it.title)}"><span>${check}</span></button>
+ <div><div class="tt">${esc(it.title)}</div>${it.detail||kl?`<div class="dt">${esc([kl,it.detail].filter(Boolean).join(' · '))}</div>`:''}<button class="more" data-a="tog" aria-expanded="${o}">${o?'Close':(l.note||hasAct(l)?'Edit log':'Log')}</button></div>${mi}</div>
+ ${o?`<div class="log">${it.hasDist?`<label>Actual ${esc(U)}<input type="number" inputmode="decimal" step="0.1" min="0" id="mi-${esc(it.id)}" data-a="mi" value="${esc(l.mi??'')}" placeholder="${esc(it.mi)}"></label>`:''}${Array.isArray(it.checklist)?`<ul>${it.checklist.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<label>Notes<textarea id="nt-${esc(it.id)}" data-a="nt">${esc(l.note||'')}</textarea></label></div>`:''}</div>`;
 }
-function restText(wk,d){const r=Object.assign({},PLAN.restText||{},wk.restText||{});return r[d]??r.default??'Nothing planned.'}
 function weekView(){
- const w=cur||curWeek(),wk=WK[w-1],t=key(today()),U=unit();
- const dist=wk.items.filter(i=>i.hasDist),dm=r1(sum(wk.items,doneMi)),pct=wk.plan?Math.min(100,dm/wk.plan*100):0;
- const dn=wk.items.filter(isDone).length;
- let h=`<div class="whead"><div><div class="ph">${esc(phName(w))}</div><h2>Week ${w} · ${fmt(dtw(w,0))} to ${fmt(dtw(w,6))}</h2></div>
+ const w=cur||curWeek(),wk=WK[w-1],t=key(today()),U=unit(),p=phase(w);
+ let h=`<div class="head"><div><h2>Week ${w}</h2><small>${fmt(dtw(w,0))} to ${fmt(dtw(w,6))}${p?' · '+esc(p.name):''}${wk.plan?' · '+r1(sum(wk.items,doneMi))+' of '+wk.plan+' '+esc(U):''}</small></div>
  <div class="btns"><button class="btn" data-a="prev" aria-label="Previous week" ${w==1?'disabled':''}>‹</button><button class="btn" data-a="now">Today</button><button class="btn" data-a="next" aria-label="Next week" ${w==WK.length?'disabled':''}>›</button></div></div>`;
  if(wk.note)h+=`<p class="note">${esc(wk.note)}</p>`;
- if(wk.plan)h+=`<div class="wbar"><div class="lbl"><span><b>${dm}</b> of ${wk.plan} planned ${esc(U)}</span><span>${dn} of ${wk.items.length} sessions done</span></div><div class="track"><i style="width:${pct}%"></i></div></div>`;
- else h+=`<div class="wbar"><div class="lbl"><span>${dn} of ${wk.items.length} sessions done</span></div><div class="track"><i style="width:${wk.items.length?dn/wk.items.length*100:0}%"></i></div></div>`;
+ const rt=Object.assign({},PLAN.restText||{},wk.restText||{});
  for(let d=0;d<7;d++){
   const date=dtw(w,d),k=key(date),its=wk.items.filter(i=>i.day==d);
-  h+=`<section class="day${k==t?' today':''}" id="d-${k}"><div class="dlab"><b>${DN[date.getDay()]}</b><span>${fmt(date)}</span>${k==t?'<span class="chip">Today</span>':''}</div><div>${its.length?'':`<div class="rest">${esc(restText(wk,d))}</div>`}${its.map(itemHTML).join('')}</div></section>`;
+  h+=`<section class="day${k==t?' today':''}" id="d-${k}"><div class="dl"><b>${DN[date.getDay()]}</b><span>${fmt(date)}</span></div><div>${its.length?its.map(itemHTML).join(''):`<div class="rest">${esc(rt[d]??rt.default??'Rest')}</div>`}</div></section>`;
  }
  return h;
 }
 function planView(){
  const cw=curWeek(),U=unit();let h='',last=null;
  WK.forEach(wk=>{
-  const p=phase(wk.n);if(p!==last&&p){h+=`<h2 class="phase">${esc(p.name)}</h2>`}last=p;
-  const dn=wk.items.filter(isDone).length,hl=wk.items.find(i=>i.highlight)||wk.items.filter(i=>i.hasDist).sort((a,b)=>b.mi-a.mi)[0],dm=r1(sum(wk.items,doneMi));
-  h+=`<button class="prow${wk.n==cw?' cur':''}" data-a="goweek" data-w="${wk.n}"><span class="wn">${wk.n}</span><span><b>${fmt(dtw(wk.n,0))} to ${fmt(dtw(wk.n,6))}</b><br><span class="dt">${hl?esc((M.highlightLabel||'Key')+': '+hl.title):''}</span><div class="track"><i style="width:${wk.items.length?dn/wk.items.length*100:0}%"></i></div></span><span class="pm">${wk.plan?dm+' / '+wk.plan+' '+esc(U)+'<br>':''}${dn}/${wk.items.length} done</span></button>`;
+  const p=phase(wk.n);if(p&&p!==last)h+=`<div class="ph">${esc(p.name)}</div>`;last=p||last;
+  const hl=wk.items.find(i=>i.highlight)||wk.items.filter(i=>i.hasDist).sort((a,b)=>b.mi-a.mi)[0],dn=wk.items.filter(isDone).length;
+  h+=`<button class="prow${wk.n==cw?' cur':''}" data-a="goweek" data-w="${wk.n}"><span class="wn">${wk.n}</span><span><b>${fmt(dtw(wk.n,0))}</b>${hl?`<div class="dt">${esc(hl.title)}</div>`:''}</span><span class="pm">${wk.plan?r1(sum(wk.items,doneMi))+' / '+wk.plan+' '+esc(U)+'<br>':''}${dn}/${wk.items.length}</span></button>`;
  });
  return h;
 }
 function progView(){
- const t=today(),due=ITEMS.filter(i=>i.date<=t),dueDone=due.filter(isDone).length,U=unit();
- const miDone=r1(sum(ITEMS,doneMi)),miDue=r1(sum(due,i=>i.mi));
- const all=ITEMS.filter(isDone).length,max=Math.max(1,...WK.map(w=>Math.max(w.plan,sum(w.items,doneMi)))),cw=curWeek();
- let h=`<div class="big">
- <div><b class="p">${ITEMS.length?Math.round(all/ITEMS.length*100):0}%</b><span>of the whole plan done (${all} of ${ITEMS.length} sessions)</span></div>
- <div><b>${due.length?Math.round(dueDone/due.length*100)+'%':'–'}</b><span>on track so far: ${dueDone} of ${due.length} sessions due through today</span></div>
- ${ITEMS.some(i=>i.hasDist)?`<div><b>${miDone}</b><span>${esc(U)} logged, of ${miDue} planned through today</span></div>`:''}
- ${CATS.map(c=>{const a=ITEMS.filter(i=>i.cat==c.id);return `<div><b>${a.filter(isDone).length}<small style="font-size:18px">/${a.length}</small></b><span>${esc(String(c.label).toLowerCase())} done</span></div>`}).join('')}
- </div>`;
- if(ITEMS.some(i=>i.hasDist)){
-  h+=`<h2 class="phase">Weekly ${esc(U)}, planned vs done</h2><p class="legend"><i style="background:var(--pinkbg);margin-left:0"></i>Planned<i style="background:var(--pink)"></i>Done</p><div class="bars">`;
-  WK.forEach(wk=>{const d=r1(sum(wk.items,doneMi));h+=`<div class="br${wk.n==cw?' cur':''}"><span class="bl">Wk ${wk.n}</span><span class="bt"><span class="pl" style="width:${wk.plan/max*100}%"></span><span class="dn" style="width:${d/max*100}%"></span></span><span class="bn">${d} / ${wk.plan}</span></div>`});
-  h+='</div>';
- }
- (PLAN.counters||[]).forEach(c=>{
-  const total=r1((+set[c.key]||0)+(c.addLogged?miDone:0));
-  h+=`<h2 class="phase">${esc(c.title||c.label)}</h2><div class="fieldrow"><label>${esc(c.label)}<input type="number" inputmode="decimal" min="0" data-set="${esc(c.key)}" value="${esc(set[c.key]??'')}" placeholder="0"></label><div><b style="font:800 34px Archivo,sans-serif">${total}</b> <span class="dt">${esc(c.summary||'total')}</span></div></div>${c.note?`<p class="dt">${esc(c.note)}</p>`:''}`;
- });
+ const U=unit(),all=ITEMS.filter(isDone).length,tot=r1(sum(ITEMS,x=>x.mi)),dm=r1(sum(ITEMS,doneMi)),cw=curWeek(),max=Math.max(1,...WK.map(w=>Math.max(w.plan,sum(w.items,doneMi))));
+ let h=`<div class="big"><div><b>${ITEMS.length?Math.round(all/ITEMS.length*100):0}%</b><span>${all} of ${ITEMS.length} done</span></div>${tot?`<div><b>${dm}</b><span>of ${tot} ${esc(U)}</span></div>`:''}</div>`;
+ if(tot){h+=`<p class="legend">Bar: done. Tick: planned.</p>`+WK.map(wk=>{const d=r1(sum(wk.items,doneMi));return `<div class="br${wk.n==cw?' cur':''}"><span class="l">Wk ${wk.n}</span><span class="t"><i style="width:${Math.min(100,d/max*100)}%"></i><span class="p" style="width:${wk.plan/max*100}%"></span></span><span class="n">${d} / ${wk.plan}</span></div>`}).join('')}
  return h;
 }
 function block(b){
  if(b.type=='text')return `<p>${inl(b.text)}</p>`;
- if(b.type=='note')return `<p class="dt">${inl(b.text)}</p>`;
  if(b.type=='list')return '<ul>'+(b.items||[]).map(x=>`<li>${inl(x)}</li>`).join('')+'</ul>';
- if(b.type=='columns')return `<div class="two">${(b.columns||[]).map(c=>`<div><h3>${esc(c.title)}</h3><ul>${(c.items||[]).map(x=>`<li>${inl(x)}</li>`).join('')}</ul></div>`).join('')}</div>`;
- if(b.type=='inputs')return `<div class="fieldrow">${(b.fields||[]).map(f=>f.options?`<label>${esc(f.label)}<select data-set="${esc(f.key)}"><option value="">Not chosen yet</option>${f.options.map((o,i)=>`<option value="${i}"${set[f.key]!==''&&set[f.key]!=null&&+set[f.key]==i?' selected':''}>${esc(o)}</option>`).join('')}</select></label>`:`<label>${esc(f.label)}<input data-set="${esc(f.key)}" value="${esc(set[f.key]||'')}" placeholder="${esc(f.placeholder||'')}"></label>`).join('')}</div>`;
- if(b.type=='table'){const hk=b.highlightKey,hi=hk&&set[hk]!==''&&set[hk]!=null?+set[hk]:-1;
-  return `<table class="stack"><thead><tr>${(b.columns||[]).map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${(b.rows||[]).map((r,i)=>`<tr${i==hi?' class="hi"':''}>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
+ if(b.type=='table')return `<div class="scroll"><table><thead><tr>${(b.columns||[]).map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${(b.rows||[]).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
  return '';
 }
-function toolsHTML(onb){
- const body=`<p class="dt">Plans use the <b>training-plan/1</b> format. Download the template, edit it, then load it here. Progress is saved in this browser only, keyed by each item's id, so loading another plan never touches this one's log.</p>
- <div class="btns"><button class="btn" data-a="template">Download template</button>${PLAN?'<button class="btn" data-a="copyplan">Copy this plan as JSON</button><button class="btn" data-a="exportprog">Download progress backup</button>':''}<label class="btn" style="display:inline-flex;align-items:center">Restore backup<input type="file" id="progfile" accept=".json,application/json" hidden></label>${PLAN?'<button class="btn" data-a="resetplan">Remove this plan</button>':''}</div>
- <label class="dt" for="plantext">Paste a plan, or choose a .json file</label><textarea id="plantext" spellcheck="false" placeholder='{"schema":"training-plan/1", ...}'></textarea>
- <div class="btns"><button class="btn pri" data-a="loadplan">Load plan</button><label class="btn" style="display:inline-flex;align-items:center">Choose plan file<input type="file" id="planfile" accept=".json,application/json" hidden></label></div>
- <div class="err" id="planerr" role="status">${esc(toolsMsg)}</div>`;
- return onb?body:`<details class="tools" id="tools"${toolsOpen?' open':''}><summary>Plan data</summary>${body}</details>`;
+const guideView=()=>'<div class="guide">'+((PLAN.guide&&PLAN.guide.sections)||[]).map(s=>`<h2>${esc(s.title)}</h2>${(s.blocks||[]).map(block).join('')}`).join('')+'</div>';
+function loadHTML(){
+ return `<details${PLAN?'':' open'}><summary>Paste JSON</summary><textarea id="plantext" spellcheck="false" aria-label="Plan JSON"></textarea><div class="btns"><button class="btn pri" data-a="loadplan">Load</button></div></details>`;
 }
-const TEMPLATE={"schema":"training-plan/1","meta":{"id":"my-plan","title":"My training plan","subtitle":"Replace this with your goal and event","startDate":"__START__","eventDate":"__EVENT__","eventName":"My event","unit":"mi","highlightLabel":"Long"},"categories":[{"id":"run","label":"Runs"},{"id":"strength","label":"Strength sessions"}],"kinds":{"easy":{"label":"Easy"},"work":{"label":"Workout","accent":true},"long":{"label":"Long run","accent":true},"race":{"label":"Race","strong":true},"str":{"label":"Strength"}},"phases":[{"name":"Phase 1 · Base","short":"Base","weeks":[1,2]}],"restText":{"default":"Rest day","6":"Rest. Usual walk."},"counters":[{"key":"shoe","label":"Miles already on these shoes","summary":"miles on the current pair","addLogged":true,"note":"Track shoe mileage here."}],"weeks":[{"note":"Optional note shown at the top of the week.","items":[{"id":"w1-mon-run","day":0,"category":"run","kind":"easy","title":"3 mi easy","distance":3},{"id":"w1-tue-str","day":1,"category":"strength","kind":"str","title":"Strength A","detail":"About 30 min","checklist":["Split squat: 3 x 8 each leg","Glute bridge: 3 x 10"]},{"id":"w1-thu-run","day":3,"category":"run","kind":"work","title":"4 mi with strides","detail":"1 easy, 6 x 20 sec strides, easy to finish","distance":4},{"id":"w1-sat-run","day":5,"category":"run","kind":"long","title":"5 mi long run","distance":5,"highlight":true}]},{"items":[{"id":"w2-mon-run","day":0,"category":"run","kind":"easy","title":"3 mi easy","distance":3},{"id":"w2-thu-run","day":3,"category":"run","kind":"easy","title":"4 mi easy","distance":4},{"id":"w2-sun-run","day":6,"category":"run","kind":"race","title":"Race day","detail":"Start steady, finish strong.","distance":6.2,"highlight":true}]}],"guide":{"sections":[{"title":"About this plan","blocks":[{"type":"text","text":"Write guidance here. **Bold** works."},{"type":"list","items":["**Item ids** must be unique and never change once you start logging.","**day** is 0 to 6 counted from the week's first day."]}]}]}};
-function download(name,text){const blob=new Blob([text],{type:'application/json'}),u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-function templateText(){
- const mon=new Date(),dow=(mon.getDay()+6)%7;mon.setDate(mon.getDate()+(dow?7-dow:0));
- const ev=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+13);
- return JSON.stringify(TEMPLATE,null,1).replace('__START__',key(mon)).replace('__EVENT__',key(ev));
+function dataView(){
+ return `<div class="tools"><h2>Plan data</h2><p>Your plan and progress stay in this browser.</p>
+ <div class="btns"><label class="btn">Replace plan<input type="file" id="planfile" accept=".json,application/json" hidden></label><button class="btn" data-a="template">Template</button><button class="btn" data-a="exportprog">Back up</button><label class="btn">Restore<input type="file" id="progfile" accept=".json,application/json" hidden></label><button class="btn" data-a="resetplan">Remove plan</button></div>
+ ${loadHTML()}<div class="err" id="planerr" role="status">${esc(toolsMsg)}</div></div>`;
 }
-let toolsOpen=false,toolsMsg='';
-function guideView(){
- const secs=(PLAN.guide&&PLAN.guide.sections)||[];
- let h='<div class="guide">'+secs.map(s=>`<h3>${esc(s.title)}</h3>${(s.blocks||[]).map(block).join('')}`).join('');
- h+=toolsHTML(false)+'</div>';
- return h;
-}
-
-// ---------- render ----------
 function onboardView(){
- return `<div class="onb"><h2>Load your training plan</h2><p>This app shows a plan from a JSON file and keeps your progress on this device. No plan is built in: add yours to get started.</p>${toolsHTML(true)}</div>`;
+ return `<div class="onb"><h2>Load a plan</h2><p>Choose a plan file. It stays in this browser.</p>
+ <div class="btns"><label class="btn pri">Choose file<input type="file" id="planfile" accept=".json,application/json" hidden></label><button class="btn" data-a="template">Get template</button><label class="btn">Restore backup<input type="file" id="progfile" accept=".json,application/json" hidden></label></div>
+ ${loadHTML()}<div class="err" id="planerr" role="status">${esc(toolsMsg)}</div></div>`;
 }
 function render(){
- if(!PLAN){$('#kpis').innerHTML='';$('#meter').style.width='0';$('#nav').style.display='none';$('#ptitle').textContent='Run plan';$('#psub').textContent='';document.title='Run plan';$('#view').innerHTML=onboardView();return}
- $('#nav').style.display='';
- if(document.activeElement&&document.activeElement.matches('main input,main textarea,main select')){dirty=true;kpis();return}
- dirty=false;kpis();
- const v=$('#view');
- v.innerHTML=route=='plan'?planView():route=='progress'?progView():route=='guide'?guideView():weekView();
- document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')=='#'+route));
+ if(!PLAN){$('#nav').style.display='none';header();$('#view').innerHTML=onboardView();return}
+ if(document.activeElement&&document.activeElement.matches('main input,main textarea')){dirty=true;header();return}
+ dirty=false;header();$('#nav').style.display='';$('#gnav').style.display=PLAN.guide?'':'none';
+ const r=route=='guide'&&!PLAN.guide?'week':route;
+ $('#view').innerHTML=r=='plan'?planView():r=='progress'?progView():r=='guide'?guideView():r=='data'?dataView():weekView();
+ document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')=='#'+r));
 }
-function go(){const h=location.hash.slice(1);route=['plan','progress','guide'].includes(h)?h:'week';render()}
-function scrollToday(){const el=document.getElementById('d-'+key(today()));if(el&&route=='week')el.scrollIntoView({block:'center'})}
-
+const go=()=>{const h=location.hash.slice(1);route=['plan','progress','guide','data'].includes(h)?h:'week';render()};
+const scrollToday=()=>{const el=document.getElementById('d-'+key(today()));if(el&&route=='week'&&PLAN)el.scrollIntoView({block:'center'})};
+function download(name,text){const u=URL.createObjectURL(new Blob([text],{type:'application/json'})),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function templateText(){const mon=new Date(),dow=(mon.getDay()+6)%7;mon.setDate(mon.getDate()+(dow?7-dow:0));const ev=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+13);return JSON.stringify(TEMPLATE,null,1).replace('__START__',key(mon)).replace('__EVENT__',key(ev))}
+function msg(t){toolsMsg=t;const el=$('#planerr');if(el)el.textContent=t}
+function switchPlan(p){setPlan(p);cur=null;open=new Set();readLocal();toolsMsg='';if(location.hash=='#week'||!location.hash)render();else location.hash='week';}
+function tryLoad(text){
+ let p;try{p=JSON.parse(text)}catch(e){return msg('Not valid JSON: '+e.message)}
+ const err=validate(p);if(err)return msg(err);
+ try{localStorage.setItem('tp-plan',JSON.stringify(p))}catch(e){}
+ switchPlan(p);
+}
 const timers={};
-document.addEventListener('click',async e=>{
+document.addEventListener('click',e=>{
  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,itEl=b.closest('.item'),id=itEl&&itEl.dataset.id;
- if(a=='ck'){const l={...(log[id]||{})};l.done=!l.done;save(id,l);render()}
+ if(a=='ck'){save(id,{...(log[id]||{}),done:!(log[id]&&log[id].done)});render()}
  else if(a=='tog'){open.has(id)?open.delete(id):open.add(id);render();if(open.has(id)){const f=document.getElementById('mi-'+id)||document.getElementById('nt-'+id);f&&f.focus({preventScroll:true})}}
- else if(a=='prev'||a=='next'){cur=Math.min(WK.length,Math.max(1,(cur||curWeek())+(a=='next'?1:-1)));render();window.scrollTo({top:0})}
+ else if(a=='prev'||a=='next'){cur=Math.min(WK.length,Math.max(1,(cur||curWeek())+(a=='next'?1:-1)));render();scrollTo({top:0})}
  else if(a=='now'){cur=null;render();scrollToday()}
- else if(a=='goweek'){cur=+b.dataset.w;location.hash='week';if(route=='week')render();window.scrollTo({top:0})}
- else if(a=='loadplan'){toolsOpen=true;tryLoad($('#plantext').value)}
- else if(a=='resetplan'){try{localStorage.removeItem('tp-plan')}catch(e){}PLAN=null;unsubs.forEach(u=>u());unsubs=[];toolsOpen=false;location.hash='week';render()}
- else if(a=='template'){download('my-plan-template.json',templateText())}
- else if(a=='exportprog'){download(M.id+'-progress-'+key(today())+'.json',JSON.stringify({plan:M.id,planData:PLAN,log,set},null,1))}
- else if(a=='copyplan'){toolsOpen=true;try{await navigator.clipboard.writeText(JSON.stringify(PLAN,null,1));toolsMsg='Copied.'}catch(err){toolsMsg='Copy was blocked here. Select the text below instead.';$('#plantext').value=JSON.stringify(PLAN,null,1)}const el=$('#planerr');if(el)el.textContent=toolsMsg}
+ else if(a=='goweek'){cur=+b.dataset.w;location.hash='week';if(route=='week')render();scrollTo({top:0})}
+ else if(a=='loadplan')tryLoad($('#plantext').value);
+ else if(a=='template')download('my-plan-template.json',templateText());
+ else if(a=='exportprog')download(M.id+'-backup-'+key(today())+'.json',JSON.stringify({plan:M.id,planData:PLAN,log},null,1));
+ else if(a=='resetplan'){try{localStorage.removeItem('tp-plan')}catch(e){}PLAN=null;location.hash='';render()}
 });
 document.addEventListener('change',e=>{
- if(e.target.id=='planfile'){const f=e.target.files[0];if(!f)return;toolsOpen=true;f.text().then(t=>{$('#plantext').value=t;tryLoad(t)})}
- else if(e.target.id=='progfile'){const f=e.target.files[0];if(!f)return;toolsOpen=true;f.text().then(t=>{try{const b=JSON.parse(t);if(typeof b.log!=='object'||!b.log||!b.plan)throw 0;if(!PLAN||b.plan!==M.id){if(!b.planData||validate(b.planData))throw 0;try{localStorage.setItem('tp-plan',JSON.stringify(b.planData))}catch(e){}setPlan(b.planData);readLocal()}log={...log,...b.log};set={...set,...(b.set||{})};cache();toolsMsg='Backup restored.';location.hash='week';render()}catch(x){toolsMsg='That file is not a progress backup.';render2()}})}
- else if(e.target.tagName=='SELECT'&&e.target.dataset.set){set[e.target.dataset.set]=e.target.value;saveSet();e.target.blur();render()}
+ const f=e.target.files&&e.target.files[0];if(!f)return;
+ if(e.target.id=='planfile')f.text().then(tryLoad);
+ else if(e.target.id=='progfile')f.text().then(t=>{try{const b=JSON.parse(t);if(!b||typeof b.log!=='object'||!b.plan)throw 0;
+  if(!PLAN||b.plan!==M.id){if(!b.planData||validate(b.planData))throw 0;try{localStorage.setItem('tp-plan',JSON.stringify(b.planData))}catch(x){}setPlan(b.planData);readLocal()}
+  log={...log,...b.log};cache();location.hash='week';render()}catch(x){msg('That is not a backup file.')}});
 });
 document.addEventListener('input',e=>{
- const el=e.target,itEl=el.closest('.item');
- if(itEl){const id=itEl.dataset.id,f=el.dataset.a=='mi'?'mi':'note';
-  log[id]={...(log[id]||{}),[f]:el.value};
-  if(f=='mi'&&el.value!==''&&!log[id].done)log[id].done=true;
-  pending[id]=1;clearTimeout(timers[id]);timers[id]=setTimeout(()=>{delete pending[id];save(id,log[id])},700);}
- else if(el.dataset.set&&el.tagName=='INPUT'){set[el.dataset.set]=el.value;clearTimeout(timers.set);timers.set=setTimeout(saveSet,700)}
+ const el=e.target,itEl=el.closest('.item');if(!itEl)return;
+ const id=itEl.dataset.id,f=el.dataset.a=='mi'?'mi':'note';
+ log[id]={...(log[id]||{}),[f]:el.value};if(f=='mi'&&el.value!==''&&!log[id].done)log[id].done=true;
+ clearTimeout(timers[id]);timers[id]=setTimeout(()=>save(id,log[id]),400);
 });
 document.addEventListener('focusout',()=>setTimeout(()=>{if(dirty||document.activeElement==document.body)render()},0));
-window.addEventListener('hashchange',go);
-
-// ---------- loading plans ----------
-function tryLoad(text){
- let p;try{p=JSON.parse(text)}catch(e){toolsMsg='That is not valid JSON: '+e.message;return render2()}
- const err=validate(p);if(err){toolsMsg=err;return render2()}
- try{localStorage.setItem('tp-plan',JSON.stringify(p))}catch(e){}
- toolsMsg='';toolsOpen=false;switchPlan(p);
-}
-function render2(){const el=$('#planerr');if(el)el.textContent=toolsMsg}
-function switchPlan(p){setPlan(p);cur=null;open=new Set();readLocal();unsubs.forEach(u=>u());unsubs=[];mode=db?'wait':'local';render();status();if(db)subscribe();location.hash='week'}
-
-// ---------- account storage ----------
-function subscribe(){
- let got=false;const to=setTimeout(()=>{if(!got)status()},10000);
- const coll=COLL();
- unsubs.push(db.collection(coll).onSnapshot(s=>{
-  if(coll!==COLL())return;
-  if(s.metadata.fromCache&&!got)return applyLog(s,false);
-  got=true;clearTimeout(to);mode='db';applyLog(s,true);
- },e=>{clearTimeout(to);mode='local';status()}));
- unsubs.push(db.doc(SDOC()).onSnapshot(s=>{if(s.exists&&!setBusy){set={...set,...s.data()};cache();render()}},()=>{}));
-}
-function applyLog(s,final){
- const next={};
- s.docs.forEach(d=>{if(d.exists){const v={...d.data()};delete v.at;next[d.id]=v}});
- const localOnly=[];
- for(const id in log){if(!(id in next)){next[id]=log[id];localOnly.push(id)}else if(busy[id]||pending[id])next[id]=log[id]}
- log=next;cache();render();status();
- if(final)localOnly.forEach(id=>{if(log[id]&&(log[id].done||log[id].note||log[id].mi))save(id,log[id])});
-}
-
-// ---------- start ----------
-{const stored=loadStored();if(stored){setPlan(stored);readLocal()}}
-go();scrollToday();status();
+addEventListener('hashchange',go);
+try{const t=localStorage.getItem('tp-plan');if(t){const p=JSON.parse(t);if(!validate(p)){setPlan(p);readLocal()}}}catch(e){}
+go();scrollToday();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>

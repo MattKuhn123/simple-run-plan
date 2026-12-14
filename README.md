@@ -1,15 +1,12 @@
 # simple-run-plan
 
-A small, installable web app that shows a training plan as a dated checklist: a
-this-week view, the full plan, progress and weekly distance, plus notes and actual
-distance per workout. It renders any plan in the format described in [SCHEMA.md](SCHEMA.md).
+A small installable web app that shows a training plan as a dated checklist: this week,
+the full plan, progress, and a note and actual distance per workout.
 
-**No plan is built in.** On first open the app asks you to load one: paste JSON or choose a
-file, or download a template and edit it ([template.json](template.json) is the same example).
-The plan and your progress are stored in the browser (localStorage), nothing is sent anywhere,
-and it works offline once loaded. "Download progress backup" on the Guide tab saves plan and
-progress together so you can restore them on another device.
+No plan is built in. On first open, choose a plan file (format in [SCHEMA.md](SCHEMA.md)) or
+download the template and edit it. The plan and your progress stay in the browser's
+localStorage and nothing is sent anywhere. It works offline once loaded.
 
-- Static files only, no build step. Run locally: `python3 -m http.server`, then open http://localhost:8000.
-- Deploy: Settings > Pages > deploy from branch `main`, folder `/ (root)`.
-- Changing the app? Bump `C` in `sw.js` so installed copies refresh.
+- Static files, no build. Run locally: `python3 -m http.server`, open http://localhost:8000.
+- Deploy: Settings > Pages > deploy from `main`, folder `/ (root)`.
+- After changing the app, bump `C` in `sw.js` so installed copies refresh.

@@ -3,103 +3,60 @@
  "meta": {
   "id": "my-plan",
   "title": "My training plan",
-  "subtitle": "Replace this with your goal and event",
+  "subtitle": "Goal or event",
   "startDate": "__START__",
   "eventDate": "__EVENT__",
-  "eventName": "My event",
-  "unit": "mi",
-  "highlightLabel": "Long"
- },
- "categories": [
-  {
-   "id": "run",
-   "label": "Runs"
-  },
-  {
-   "id": "strength",
-   "label": "Strength sessions"
-  }
- ],
- "kinds": {
-  "easy": {
-   "label": "Easy"
-  },
-  "work": {
-   "label": "Workout",
-   "accent": true
-  },
-  "long": {
-   "label": "Long run",
-   "accent": true
-  },
-  "race": {
-   "label": "Race",
-   "strong": true
-  },
-  "str": {
-   "label": "Strength"
-  }
+  "eventName": "event",
+  "unit": "mi"
  },
  "phases": [
   {
-   "name": "Phase 1 · Base",
-   "short": "Base",
+   "name": "Base",
    "weeks": [
     1,
     2
    ]
   }
  ],
- "restText": {
-  "default": "Rest day",
-  "6": "Rest. Usual walk."
+ "kinds": {
+  "easy": "Easy",
+  "work": "Workout",
+  "long": "Long run",
+  "race": "Race",
+  "str": "Strength"
  },
- "counters": [
-  {
-   "key": "shoe",
-   "label": "Miles already on these shoes",
-   "summary": "miles on the current pair",
-   "addLogged": true,
-   "note": "Track shoe mileage here."
-  }
- ],
  "weeks": [
   {
-   "note": "Optional note shown at the top of the week.",
+   "note": "Optional note for the week.",
    "items": [
     {
-     "id": "w1-mon-run",
+     "id": "w1-mon",
      "day": 0,
-     "category": "run",
      "kind": "easy",
      "title": "3 mi easy",
      "distance": 3
     },
     {
-     "id": "w1-tue-str",
+     "id": "w1-tue",
      "day": 1,
-     "category": "strength",
      "kind": "str",
-     "title": "Strength A",
-     "detail": "About 30 min",
+     "title": "Strength",
      "checklist": [
       "Split squat: 3 x 8 each leg",
       "Glute bridge: 3 x 10"
      ]
     },
     {
-     "id": "w1-thu-run",
+     "id": "w1-thu",
      "day": 3,
-     "category": "run",
      "kind": "work",
      "title": "4 mi with strides",
-     "detail": "1 easy, 6 x 20 sec strides, easy to finish",
+     "detail": "6 x 20 sec strides",
      "distance": 4
     },
     {
-     "id": "w1-sat-run",
+     "id": "w1-sat",
      "day": 5,
-     "category": "run",
      "kind": "long",
      "title": "5 mi long run",
      "distance": 5,
@@ -110,28 +67,24 @@
   {
    "items": [
     {
-     "id": "w2-mon-run",
+     "id": "w2-mon",
      "day": 0,
-     "category": "run",
      "kind": "easy",
      "title": "3 mi easy",
      "distance": 3
     },
     {
-     "id": "w2-thu-run",
+     "id": "w2-thu",
      "day": 3,
-     "category": "run",
      "kind": "easy",
      "title": "4 mi easy",
      "distance": 4
     },
     {
-     "id": "w2-sun-run",
+     "id": "w2-sun",
      "day": 6,
-     "category": "run",
      "kind": "race",
      "title": "Race day",
-     "detail": "Start steady, finish strong.",
      "distance": 6.2,
      "highlight": true
     }
@@ -141,17 +94,13 @@
  "guide": {
   "sections": [
    {
-    "title": "About this plan",
+    "title": "Notes",
     "blocks": [
-     {
-      "type": "text",
-      "text": "Write guidance here. **Bold** works."
-     },
      {
       "type": "list",
       "items": [
-       "**Item ids** must be unique and never change once you start logging.",
-       "**day** is 0 to 6 counted from the week's first day."
+       "Item ids must be unique and never change once you log progress.",
+       "day is 0 to 6, counted from the week's first day."
       ]
      }
     ]
